@@ -19,6 +19,7 @@ layer_bf_evidence_scale(
   direction_labels = NULL,
   direction_colors = NULL,
   arrow_range = NULL,
+  direction_label_vjust = 2.6,
   secondary_axis = FALSE,
   secondary_breaks = c(1, 2, 5, 15, 50, 150),
   secondary_name = "Bayes factor (BF)"
@@ -74,6 +75,13 @@ layer_bf_evidence_scale(
   `c(min, max)` the arrows should span along the BF axis. Only used when
   `direction_labels` is given; `NULL` falls back to a generic
   `c(-1, 1) * weak_threshold * 3`.
+
+- direction_label_vjust:
+
+  Distance of the direction labels from their arrows, as a `vjust` (in
+  multiples of the label height; larger moves the labels further into
+  the panel). Default `2.6`. Lower it, e.g. to `1.5`, when a label
+  collides with a point in the outermost row.
 
 - secondary_axis:
 

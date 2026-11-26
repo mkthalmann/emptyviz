@@ -1,5 +1,27 @@
 # Changelog
 
+## emptyviz (development version)
+
+- **Fix:** in
+  [`plot_coef_grid_hdi()`](https://mkthalmann.github.io/emptyviz/reference/plot_coef_grid_hdi.md),
+  [`plot_ridge_hdi()`](https://mkthalmann.github.io/emptyviz/reference/plot_ridge_hdi.md)
+  and
+  [`layer_halfeye_hdi()`](https://mkthalmann.github.io/emptyviz/reference/layer_halfeye_hdi.md),
+  the point-interval no longer adds empty space between itself and the
+  category axis. Its layer kept the bounds of the full dodge width after
+  being shifted by `gap`, and ggplot extended the axis to them; in a
+  one-category panel this left about a quarter of the panel empty below
+  the interval.
+
+- **New:**
+  [`layer_bf_evidence_scale()`](https://mkthalmann.github.io/emptyviz/reference/layer_bf_evidence_scale.md)
+  and
+  [`plot_bf_forest()`](https://mkthalmann.github.io/emptyviz/reference/plot_bf_forest.md)
+  gain `direction_label_vjust`, the distance of the direction labels
+  from their arrows. It was fixed at `2.6`, which is still the default;
+  lower values move the labels towards the arrows, e.g. when a label
+  collides with a point in the outermost row.
+
 ## emptyviz 0.3.0
 
 Fixes from the code reviews of 2026-08-22 and 2026-10-02, plus the
