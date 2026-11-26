@@ -97,6 +97,18 @@ test_that("layer_halfeye_hdi()'s `gap` shifts the point-interval away from the s
   expect_equal(with_gap$interval_x, with_gap$slab_baseline - .15)
 })
 
+test_that("the shifted point-interval does not widen the category axis below itself", {
+  # Regression test: position_dodge_gap() used to shift xmin/xmax along with
+  # x but leave them at the full dodge width (x +/- 0.5), so the category
+  # axis of a one-category panel started half a unit below the interval.
+  d <- subset(believe_projection_coef_draws, dpar == "mu" & coef == "Intercept")
+  b <- ggplot_build(plot_coef_grid_hdi(d, category = coef, scale = 1.4, gap = .25))
+  interval <- b$data[[3]]
+  expect_equal(unique(interval$xmin), unique(interval$x))
+  expect_equal(unique(interval$xmax), unique(interval$x))
+  expect_equal(b$layout$panel_params[[1]]$y.range[1], unique(interval$x))
+})
+
 test_that("layer_halfeye_hdi()'s `gap` composes with real dodging (2 groups sharing one x)", {
   d <- data.frame(
     cond = "x",

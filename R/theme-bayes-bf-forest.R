@@ -36,6 +36,10 @@
 #' @param arrow_range `c(min, max)` the arrows should span along the BF axis.
 #'   Only used when `direction_labels` is given; `NULL` falls back to a
 #'   generic `c(-1, 1) * weak_threshold * 3`.
+#' @param direction_label_vjust Distance of the direction labels from their
+#'   arrows, as a `vjust` (in multiples of the label height; larger moves the
+#'   labels further into the panel). Default `2.6`. Lower it, e.g. to `1.5`,
+#'   when a label collides with a point in the outermost row.
 #' @param secondary_axis `FALSE` (default) or `TRUE` to add a linear-BF
 #'   secondary axis via `sec.axis = dup_axis(...)` at `secondary_breaks`.
 #' @param secondary_breaks Breaks for the secondary linear-BF axis.
@@ -60,6 +64,7 @@ layer_bf_evidence_scale <- function(
   direction_labels = NULL,
   direction_colors = NULL,
   arrow_range = NULL,
+  direction_label_vjust = 2.6,
   secondary_axis = FALSE,
   secondary_breaks = c(1, 2, 5, 15, 50, 150),
   secondary_name = "Bayes factor (BF)"
@@ -157,11 +162,14 @@ layer_bf_evidence_scale <- function(
       list(data.frame(x = Inf, y = arrow_range[2]), data.frame(x = Inf, y = arrow_range[1]))
     }
     text_params <- if (orientation == "x") {
-      list(list(hjust = 1, vjust = 2.6), list(hjust = 0, vjust = 2.6))
+      list(
+        list(hjust = 1, vjust = direction_label_vjust),
+        list(hjust = 0, vjust = direction_label_vjust)
+      )
     } else {
       list(
-        list(hjust = 1, vjust = 2.6, angle = 90),
-        list(hjust = 0, vjust = 2.6, angle = 90)
+        list(hjust = 1, vjust = direction_label_vjust, angle = 90),
+        list(hjust = 0, vjust = direction_label_vjust, angle = 90)
       )
     }
 
@@ -464,6 +472,8 @@ prepare_bf_contrasts <- function(
 #'   absolute log Bayes factor (or `weak_threshold`, whichever is larger).
 #'   Pass an asymmetric range when the log Bayes factors lie mostly on one
 #'   side of zero, so that the arrows do not widen the axis on the other.
+#' @param direction_label_vjust Passed through to `layer_bf_evidence_scale()`
+#'   when `evidence_scale = TRUE`.
 #' @param xlab,ylab Axis labels.
 #' @return A `ggplot` object.
 #' @examples
@@ -497,6 +507,7 @@ plot_bf_forest <- function(
   weak_label = "Weak evidence region",
   direction_labels = NULL,
   arrow_range = NULL,
+  direction_label_vjust = 2.6,
   secondary_axis = FALSE,
   secondary_breaks = c(1, 2, 5, 15, 50, 150),
   xlab = NULL,
@@ -616,6 +627,7 @@ plot_bf_forest <- function(
         weak_label = weak_label,
         arrow_range = arrow_range,
         direction_labels = direction_labels,
+        direction_label_vjust = direction_label_vjust,
         secondary_axis = secondary_axis,
         secondary_breaks = secondary_breaks
       )

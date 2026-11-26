@@ -13,6 +13,7 @@ layer_bf_evidence_scale(
   direction_labels = NULL,
   direction_colors = NULL,
   arrow_range = NULL,
+  direction_label_vjust = 2.6,
   secondary_axis = FALSE,
   secondary_breaks = c(1, 2, 5, 15, 50, 150),
   secondary_name = "Bayes factor (BF)"
@@ -49,6 +50,11 @@ arrows/labels. \code{NULL} (default) uses \code{mt_colors[1:2]}, or
 \item{arrow_range}{\code{c(min, max)} the arrows should span along the BF axis.
 Only used when \code{direction_labels} is given; \code{NULL} falls back to a
 generic \code{c(-1, 1) * weak_threshold * 3}.}
+
+\item{direction_label_vjust}{Distance of the direction labels from their
+arrows, as a \code{vjust} (in multiples of the label height; larger moves the
+labels further into the panel). Default \code{2.6}. Lower it, e.g. to \code{1.5},
+when a label collides with a point in the outermost row.}
 
 \item{secondary_axis}{\code{FALSE} (default) or \code{TRUE} to add a linear-BF
 secondary axis via \code{sec.axis = dup_axis(...)} at \code{secondary_breaks}.}

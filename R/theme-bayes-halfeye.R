@@ -12,6 +12,13 @@
 # coefficient grid), so the shift is multiplied by each panel's category
 # count. Categories are recovered by rounding x: dodging moves the groups of
 # one category by less than 0.5.
+#
+# position_dodge() leaves xmin/xmax at the full dodge width (x +/- 0.5), and
+# ggplot sets the category axis range from them even though nothing is drawn
+# there. Shifted by `gap`, the lower bound lies well below the interval and
+# leaves empty space between it and the axis (a quarter of the panel in a
+# one-category coefficient grid). The bounds are therefore collapsed onto
+# the interval itself, so the axis ends just below what is drawn.
 position_dodge_gap <- function(dodge_width, gap, preserve = "single") {
   dodge <- position_dodge(width = dodge_width, preserve = preserve)
   ggproto(
@@ -31,8 +38,8 @@ position_dodge_gap <- function(dodge_width, gap, preserve = "single") {
       )
       shift <- gap * n_per_panel
       data$x <- data$x - shift
-      if (!is.null(data$xmin)) data$xmin <- data$xmin - shift
-      if (!is.null(data$xmax)) data$xmax <- data$xmax - shift
+      if (!is.null(data$xmin)) data$xmin <- data$x
+      if (!is.null(data$xmax)) data$xmax <- data$x
       data
     }
   )

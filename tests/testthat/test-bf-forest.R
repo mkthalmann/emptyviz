@@ -107,6 +107,27 @@ test_that("`direction_labels` adds 2 arrow layers + 2 text layers, Inf-anchored 
   expect_true(all(sapply(text_layers, function(l) is.infinite(l$data$y))))
 })
 
+test_that("`direction_label_vjust` sets the labels' offset from their arrows", {
+  layers <- layer_bf_evidence_scale(
+    orientation = "x",
+    direction_labels = c("A", "B"),
+    arrow_range = c(-5, 5),
+    direction_label_vjust = 1.5
+  )
+  text_layers <- Filter(function(l) inherits(l$geom, "GeomText"), layers)
+  expect_true(all(sapply(text_layers, function(l) l$aes_params$vjust) == 1.5))
+
+  p <- plot_bf_forest(
+    data.frame(contrast = c("A vs. B", "C vs. D"), log_bf = c(3, -1)),
+    contrast = contrast,
+    log_bf = log_bf,
+    direction_labels = c("A", "B"),
+    direction_label_vjust = 1.5
+  )
+  text_layers <- Filter(function(l) inherits(l$geom, "GeomText"), p$layers)
+  expect_true(all(sapply(text_layers, function(l) l$aes_params$vjust) == 1.5))
+})
+
 test_that("orientation = 'y' direction labels are offset clear of their arrow (not stacked directly on top of it)", {
   # regression test: the labels used to be positioned with vjust = 1 (pos)
   # / vjust = 0 (neg), which put both directly on top of the (same-colored)

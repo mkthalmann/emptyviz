@@ -23,6 +23,7 @@ plot_bf_forest(
   weak_label = "Weak evidence region",
   direction_labels = NULL,
   arrow_range = NULL,
+  direction_label_vjust = 2.6,
   secondary_axis = FALSE,
   secondary_breaks = c(1, 2, 5, 15, 50, 150),
   xlab = NULL,
@@ -91,6 +92,9 @@ makes the range symmetric around zero, reaching 15\% past the largest
 absolute log Bayes factor (or \code{weak_threshold}, whichever is larger).
 Pass an asymmetric range when the log Bayes factors lie mostly on one
 side of zero, so that the arrows do not widen the axis on the other.}
+
+\item{direction_label_vjust}{Passed through to \code{layer_bf_evidence_scale()}
+when \code{evidence_scale = TRUE}.}
 
 \item{xlab, ylab}{Axis labels.}
 }
