@@ -197,9 +197,11 @@ describe_theme_changes <- function(dark = FALSE) {
     if (inherits(el, "unit") || (!inherits(el, "element") && !inherits(el, "S7_object"))) {
       return(format_value(el))
     }
-    # S7 elements keep their properties as attributes, S3 ones as list items
+    # S7 elements keep their properties as attributes, S3 ones as list items.
+    # S7's own bookkeeping attributes are dropped: "S7_class" before S7 1.0,
+    # "_S7_class" and "_S7_version" from 1.0 on.
     props <- if (is.list(el) && !is.null(names(el))) unclass(el) else attributes(el)
-    props <- props[setdiff(names(props), c("class", "S7_class"))]
+    props <- props[!names(props) %in% c("class", "S7_class") & !startsWith(names(props), "_S7_")]
     props <- Filter(Negate(is.null), props)
     props <- props[order(names(props))]
     paste0(
